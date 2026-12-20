@@ -24,7 +24,9 @@ RUN git clone https://github.com/temandroid/rustdesk-web.git rustdesk-web \
  && git -C rustdesk-web checkout --detach "${WEB_SOURCE_REF}"
 
 WORKDIR /src/rustdesk-web
-RUN flutter config --no-analytics >/dev/null 2>&1 || true
+COPY patches/rustdesk-web-shell.patch /tmp/rustdesk-web-shell.patch
+RUN cp /tmp/rustdesk-web-shell.patch patches/rustdesk-web-shell.patch \
+ && flutter config --no-analytics >/dev/null 2>&1 || true
 RUN BASE_HREF=/web/ \
     SOURCE_URL="https://github.com/temandroid/rustdesk-web/tree/${WEB_SOURCE_REF}" \
     bash scripts/build-release.sh
@@ -32,8 +34,8 @@ RUN BASE_HREF=/web/ \
 FROM caddy:2-alpine
 RUN apk add --no-cache jq
 COPY --from=build /src/rustdesk-web/dist-web /srv/web
-COPY deploy/Caddyfile /etc/caddy/Caddyfile
-COPY deploy/entrypoint.sh /usr/local/bin/rustdesk-web-entrypoint
+COPY web-client/deploy/Caddyfile /etc/caddy/Caddyfile
+COPY web-client/deploy/entrypoint.sh /usr/local/bin/rustdesk-web-entrypoint
 RUN chmod +x /usr/local/bin/rustdesk-web-entrypoint
 
 ENTRYPOINT ["/usr/local/bin/rustdesk-web-entrypoint"]

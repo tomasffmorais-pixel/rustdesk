@@ -27,8 +27,8 @@ services:
 
   web:
     build:
-      context: ..
-      dockerfile: Dockerfile
+      context: ../..
+      dockerfile: web-client/Dockerfile
       args:
         WEB_SOURCE_REF: ${WEB_SOURCE_REF:-18e048b783bc4d7fc4b3ec69c794c27d30f050f1}
     restart: unless-stopped

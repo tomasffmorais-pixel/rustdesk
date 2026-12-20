@@ -44,6 +44,7 @@ jobs:
         run: |
           git clone https://github.com/temandroid/rustdesk-web.git "$RUNNER_TEMP/rustdesk-web"
           git -C "$RUNNER_TEMP/rustdesk-web" checkout --detach "$WEB_SOURCE_REF"
+          cp "$GITHUB_WORKSPACE/patches/rustdesk-web-shell.patch" "$RUNNER_TEMP/rustdesk-web/patches/rustdesk-web-shell.patch"
 
       - name: Build, test and package
         working-directory: ${{ runner.temp }}/rustdesk-web
