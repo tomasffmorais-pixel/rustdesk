@@ -39,7 +39,7 @@ index 17674c2..fcad1cf 100644
 diff --git a/flutter/lib/mobile/pages/home_page.dart b/flutter/lib/mobile/pages/home_page.dart
 --- a/flutter/lib/mobile/pages/home_page.dart
 +++ b/flutter/lib/mobile/pages/home_page.dart
-@@ -169 +169 @@ class WebHomePage extends StatelessWidget {
+@@ -169,5 +169,5 @@ class WebHomePage extends StatelessWidget {
        appBar: AppBar(
          centerTitle: true,
 -        title: Text("${bind.mainGetAppNameSync()} (Preview)"),
