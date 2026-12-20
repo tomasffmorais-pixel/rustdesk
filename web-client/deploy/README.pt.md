@@ -80,3 +80,8 @@ Não uses `down -v` nem apagues `data/` se quiseres preservar a identidade do se
 ## Limites conhecidos
 
 A implementação Web é comunitária e não garante paridade total com o cliente desktop. O projeto de origem documenta limitações como encaminhamento de portas e retoma de transferências. Testa teclado, área de transferência, ficheiros e codecs nos browsers que vais utilizar antes de depender dele em produção.
+
+
+## Publicar apenas a interface Web
+
+Também é possível publicar a interface num alojamento estático (por exemplo, Render Static Site) com o comando `bash web-client/build-static.sh` e pasta de publicação `public`. Isso disponibiliza o cliente no browser, mas não cria `hbbs`/`hbbr`, nem fornece WebSocket de rendezvous/relay: para sessões reais, aponta o cliente para um servidor RustDesk compatível com WebSocket seguro. O stack Docker Compose acima inclui essa infraestrutura, mas requer uma VPS com as portas indicadas.

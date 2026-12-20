@@ -5,7 +5,7 @@ ARG FLUTTER_VERSION=3.24.5
 ARG FLUTTER_SHA256=a7c82f551a9eae018e078f6bb186171e5a77920d35a3d75a61d9a593d0a9e4ae
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl git xz-utils unzip libglu1-mesa \
+ && apt-get install -y --no-install-recommends ca-certificates curl git wget xz-utils unzip libglu1-mesa \
  && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL -o /tmp/flutter.tar.xz \
@@ -26,7 +26,7 @@ RUN git clone https://github.com/temandroid/rustdesk-web.git rustdesk-web \
 WORKDIR /src/rustdesk-web
 COPY patches/rustdesk-web-shell.patch /tmp/rustdesk-web-shell.patch
 RUN cp /tmp/rustdesk-web-shell.patch patches/rustdesk-web-shell.patch \
- && flutter config --no-analytics >/dev/null 2>&1 || true
+ && (flutter config --no-analytics >/dev/null 2>&1 || true)
 RUN BASE_HREF=/web/ \
     SOURCE_URL="https://github.com/temandroid/rustdesk-web/tree/${WEB_SOURCE_REF}" \
     bash scripts/build-release.sh
