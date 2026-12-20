@@ -6,6 +6,7 @@ on:
       - web-client-deploy
     paths:
       - "web-client/**"
+      - "patches/rustdesk-web-shell.patch"
       - ".github/workflows/rustdesk-web-build.yml"
   workflow_dispatch:
 
