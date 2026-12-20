@@ -1,0 +1,56 @@
+services:
+  hbbr:
+    image: ${RUSTDESK_SERVER_IMAGE:-rustdesk/rustdesk-server:latest}
+    command: hbbr
+    restart: unless-stopped
+    volumes:
+      - ./data:/root
+    ports:
+      - "21117:21117/tcp"
+    expose:
+      - "21119"
+
+  hbbs:
+    image: ${RUSTDESK_SERVER_IMAGE:-rustdesk/rustdesk-server:latest}
+    command: ["hbbs", "-r", "${DOMAIN}:21117"]
+    restart: unless-stopped
+    depends_on:
+      - hbbr
+    volumes:
+      - ./data:/root
+    ports:
+      - "21115:21115/tcp"
+      - "21116:21116/tcp"
+      - "21116:21116/udp"
+    expose:
+      - "21118"
+
+  web:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        WEB_SOURCE_REF: ${WEB_SOURCE_REF:-18e048b783bc4d7fc4b3ec69c794c27d30f050f1}
+    restart: unless-stopped
+    depends_on:
+      - hbbs
+      - hbbr
+    environment:
+      DOMAIN: ${DOMAIN}
+      RD_ID_SERVER: ${RD_ID_SERVER}
+      RD_API_SERVER: ${RD_API_SERVER:-}
+      RD_RELAY_SERVER: ${RD_RELAY_SERVER:-}
+      RD_ICE_SERVERS: ${RD_ICE_SERVERS:-}
+      RD_CONFIG_FORCE: ${RD_CONFIG_FORCE:-false}
+    volumes:
+      - ./data:/rustdesk-data:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+
+volumes:
+  caddy_data:
+  caddy_config:

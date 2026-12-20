@@ -1,0 +1,25 @@
+{$DOMAIN} {
+    encode zstd gzip
+
+    # Browser WebSocket endpoints. These backend ports are deliberately not
+    # published on the host; only this reverse proxy can reach them.
+    @id path /ws/id*
+    reverse_proxy @id hbbs:21118 {
+        header_up X-Real-IP {remote_host}
+    }
+
+    @relay path /ws/relay*
+    reverse_proxy @relay hbbr:21119 {
+        header_up X-Real-IP {remote_host}
+    }
+
+    @web path /web /web/*
+    handle @web {
+        root * /srv
+        try_files {path} {path}/ /web/index.html
+        file_server
+    }
+
+    @root path /
+    redir @root /web/ 302
+}
